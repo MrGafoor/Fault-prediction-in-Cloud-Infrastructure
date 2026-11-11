@@ -87,3 +87,4 @@ Or execute `run_app.bat` on Windows.
 - No sensitive API keys or credentials are included in this repository.
 - Sensitive environment configurations should be stored in a `.env` file (see `.env.example`).
 - Keep `.gitignore` updated to prevent any unintentional leak of credentials.
+
