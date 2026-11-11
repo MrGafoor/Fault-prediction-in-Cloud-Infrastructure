@@ -1,0 +1,20 @@
+
+
+major project run
+----------------------
+net start grafana(in administrator cmd)
+
+1:first open docker
+
+2: in administrator cmd run :
+ 
+net start Grafana
+
+3: minikube start (in normal cmd)
+
+4:kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 9091:9090
+
+5: in project ide run :
+
+	python -m streamlit run streamlit_app.py
+ 
