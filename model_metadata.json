@@ -1,0 +1,756 @@
+{
+  "selected_model": "Random Forest",
+  "cv_top_ranked_model": "SVM (RBF/Linear)",
+  "selection_criterion": "Pre-specified primary research and deployment model (Random Forest), tuned via training-set 4-fold StratifiedGroupKFold CV; SVM achieved highest training CV Macro F1 and is retained alongside all baselines for fair comparison.",
+  "uses_internal_scaler_pipeline": false,
+  "requires_feature_scaling": false,
+  "class_names": [
+    "Normal",
+    "CPU",
+    "Memory",
+    "RX",
+    "TX"
+  ],
+  "class_to_id": {
+    "Normal": 0,
+    "CPU": 1,
+    "Memory": 2,
+    "RX": 3,
+    "TX": 4
+  },
+  "id_to_class": {
+    "0": "Normal",
+    "1": "CPU",
+    "2": "Memory",
+    "3": "RX",
+    "4": "TX"
+  },
+  "window_size": 4,
+  "feature_names": [
+    "cpu",
+    "memory",
+    "rx",
+    "tx",
+    "cpu_mean",
+    "cpu_std",
+    "cpu_diff",
+    "memory_mean",
+    "memory_std",
+    "memory_diff",
+    "rx_mean",
+    "rx_std",
+    "rx_diff",
+    "tx_mean",
+    "tx_std",
+    "tx_diff"
+  ],
+  "raw_features": [
+    "cpu",
+    "memory",
+    "rx",
+    "tx"
+  ],
+  "train_runs": [
+    "cpu_69ba0732_run1",
+    "cpu_69ba0732_run3",
+    "cpu_e915b2da_run1",
+    "cpu_e915b2da_run2",
+    "memory_d45365f5_run1",
+    "memory_d45365f5_run3",
+    "memory_f891e8ea_run1",
+    "memory_f891e8ea_run2",
+    "normal_active_net_68ff3785",
+    "normal_idle_mon_5f58acb5",
+    "normal_idle_netpod_e59ea225",
+    "normal_pilot_6c89ec2f",
+    "normal_pilot_94981244",
+    "normal_pilot_fa7ab72a",
+    "rx_24eae7e4_run1",
+    "rx_24eae7e4_run3",
+    "rx_821dcf26_run1",
+    "rx_821dcf26_run2",
+    "rx_supp_b341148e_run1",
+    "tx_3ff1aeef_run1",
+    "tx_3ff1aeef_run3",
+    "tx_9c33157e_run1",
+    "tx_9c33157e_run2",
+    "tx_supp_1f731184_run1"
+  ],
+  "test_runs": [
+    "normal_pilot_244090cb",
+    "normal_active_net_ae6e3e66",
+    "cpu_69ba0732_run2",
+    "cpu_e915b2da_run3",
+    "memory_d45365f5_run2",
+    "memory_f891e8ea_run3",
+    "rx_24eae7e4_run2",
+    "rx_821dcf26_run3",
+    "rx_supp_b341148e_run2",
+    "tx_3ff1aeef_run2",
+    "tx_9c33157e_run3",
+    "tx_supp_1f731184_run2"
+  ],
+  "train_observations": 516,
+  "test_observations": 268,
+  "recovery_excluded_from_supervised": 256,
+  "test_metrics": {
+    "Feature Set": "16 Temporal Features",
+    "Model": "Random Forest",
+    "CV Macro F1 (Mean)": 0.8168446969636232,
+    "CV Macro F1 (Std)": 0.05592022912388181,
+    "Accuracy": 0.9216417910447762,
+    "Precision (Macro)": 0.9378126551342267,
+    "Recall (Macro)": 0.8593402378212506,
+    "Macro F1": 0.8944775165475422,
+    "Weighted F1": 0.9193866642918044,
+    "Balanced Accuracy": 0.8593402378212506,
+    "False Alarm Rate": 0.006329113924050633,
+    "Train Time (s)": 1.0659774000014295,
+    "Inference Latency (ms)": 39.01023800000257,
+    "Model Size (KB)": 2164.37890625,
+    "Best Params": "{\"max_depth\": null, \"min_samples_leaf\": 1, \"n_estimators\": 200}"
+  },
+  "normal_subgroup_far": [
+    {
+      "Subgroup": "Overall Evaluation Normal",
+      "Eval Runs": 12,
+      "Eval Obs": 158,
+      "False Alarms": 1,
+      "False Alarm Rate": 0.006329113924050633,
+      "Note": "Evaluated on held-out runs"
+    },
+    {
+      "Subgroup": "Original Normal (final_kubernetes_dataset)",
+      "Eval Runs": 9,
+      "Eval Obs": 108,
+      "False Alarms": 1,
+      "False Alarm Rate": 0.009259259259259259,
+      "Note": "Evaluated on held-out runs"
+    },
+    {
+      "Subgroup": "Supplemental Normal (Phase A)",
+      "Eval Runs": 3,
+      "Eval Obs": 50,
+      "False Alarms": 0,
+      "False Alarm Rate": 0.0,
+      "Note": "Evaluated on held-out runs"
+    },
+    {
+      "Subgroup": "Monitoring-Only Idle (normal_idle_mon)",
+      "Eval Runs": 0,
+      "Eval Obs": 0,
+      "False Alarms": null,
+      "False Alarm Rate": null,
+      "Note": "Not in offline eval split (single run kept in training; evaluate in Phase C)."
+    },
+    {
+      "Subgroup": "Network-Pod Idle (normal_idle_netpod)",
+      "Eval Runs": 0,
+      "Eval Obs": 0,
+      "False Alarms": null,
+      "False Alarm Rate": null,
+      "Note": "Not in offline eval split (single run kept in training; evaluate in Phase C)."
+    },
+    {
+      "Subgroup": "Active Normal Network Traffic (normal_active + rx/tx baselines)",
+      "Eval Runs": 7,
+      "Eval Obs": 94,
+      "False Alarms": 0,
+      "False Alarm Rate": 0.0,
+      "Note": "Evaluated on held-out runs"
+    }
+  ],
+  "memory_counterfactual_v1_vs_v2": [
+    {
+      "memory_gb": 2.1,
+      "v2_pred": "Normal",
+      "v2_probs": {
+        "Normal": 0.995,
+        "CPU": 0.005,
+        "Memory": 0.0,
+        "RX": 0.0,
+        "TX": 0.0
+      },
+      "v1_pred": "Normal",
+      "v1_probs": {
+        "Normal": 0.9863,
+        "CPU": 0.0137,
+        "Memory": 0.0,
+        "RX": 0.0,
+        "TX": 0.0
+      }
+    },
+    {
+      "memory_gb": 2.4,
+      "v2_pred": "Normal",
+      "v2_probs": {
+        "Normal": 0.905,
+        "CPU": 0.005,
+        "Memory": 0.02,
+        "RX": 0.065,
+        "TX": 0.005
+      },
+      "v1_pred": "Normal",
+      "v1_probs": {
+        "Normal": 0.6807,
+        "CPU": 0.0693,
+        "Memory": 0.0524,
+        "RX": 0.1927,
+        "TX": 0.005
+      }
+    },
+    {
+      "memory_gb": 2.5,
+      "v2_pred": "Normal",
+      "v2_probs": {
+        "Normal": 0.74,
+        "CPU": 0.0,
+        "Memory": 0.005,
+        "RX": 0.245,
+        "TX": 0.01
+      },
+      "v1_pred": "RX",
+      "v1_probs": {
+        "Normal": 0.1965,
+        "CPU": 0.0203,
+        "Memory": 0.0747,
+        "RX": 0.6853,
+        "TX": 0.0232
+      }
+    },
+    {
+      "memory_gb": 2.595,
+      "v2_pred": "Normal",
+      "v2_probs": {
+        "Normal": 0.995,
+        "CPU": 0.0,
+        "Memory": 0.0,
+        "RX": 0.0,
+        "TX": 0.005
+      },
+      "v1_pred": "RX",
+      "v1_probs": {
+        "Normal": 0.135,
+        "CPU": 0.0153,
+        "Memory": 0.171,
+        "RX": 0.4731,
+        "TX": 0.2056
+      }
+    }
+  ],
+  "model_comparison": [
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "SVM (RBF/Linear)",
+      "CV Macro F1 (Mean)": 0.8234880227461387,
+      "CV Macro F1 (Std)": 0.06550538490545715,
+      "Accuracy": 0.914179104477612,
+      "Precision (Macro)": 0.9181286549707602,
+      "Recall (Macro)": 0.8393939393939395,
+      "Macro F1": 0.874923435556544,
+      "Weighted F1": 0.911671773093905,
+      "Balanced Accuracy": 0.8393939393939395,
+      "False Alarm Rate": 0.0,
+      "Train Time (s)": 0.17315770000095654,
+      "Inference Latency (ms)": 2.481302799998957,
+      "Model Size (KB)": 61.8232421875,
+      "Best Params": "{\"clf__C\": 1.0, \"clf__gamma\": \"scale\", \"clf__kernel\": \"rbf\"}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Random Forest",
+      "CV Macro F1 (Mean)": 0.8168446969636232,
+      "CV Macro F1 (Std)": 0.05592022912388181,
+      "Accuracy": 0.9216417910447762,
+      "Precision (Macro)": 0.9378126551342267,
+      "Recall (Macro)": 0.8593402378212506,
+      "Macro F1": 0.8944775165475422,
+      "Weighted F1": 0.9193866642918044,
+      "Balanced Accuracy": 0.8593402378212506,
+      "False Alarm Rate": 0.006329113924050633,
+      "Train Time (s)": 1.0659774000014295,
+      "Inference Latency (ms)": 39.01023800000257,
+      "Model Size (KB)": 2164.37890625,
+      "Best Params": "{\"max_depth\": null, \"min_samples_leaf\": 1, \"n_estimators\": 200}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "XGBoost",
+      "CV Macro F1 (Mean)": 0.7839071573779673,
+      "CV Macro F1 (Std)": 0.0537826561639872,
+      "Accuracy": 0.8917910447761194,
+      "Precision (Macro)": 0.8738301583895604,
+      "Recall (Macro)": 0.8522439585730724,
+      "Macro F1": 0.8608787408243931,
+      "Weighted F1": 0.8904524833132474,
+      "Balanced Accuracy": 0.8522439585730724,
+      "False Alarm Rate": 0.056962025316455694,
+      "Train Time (s)": 2.493128299998716,
+      "Inference Latency (ms)": 7.90407960000448,
+      "Model Size (KB)": 864.3388671875,
+      "Best Params": "{\"learning_rate\": 0.05, \"max_depth\": 5, \"n_estimators\": 150}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Decision Tree",
+      "CV Macro F1 (Mean)": 0.7201326676425408,
+      "CV Macro F1 (Std)": 0.08062469921068363,
+      "Accuracy": 0.7798507462686567,
+      "Precision (Macro)": 0.7090876224669328,
+      "Recall (Macro)": 0.7620253164556963,
+      "Macro F1": 0.7296943823055593,
+      "Weighted F1": 0.7844884772401451,
+      "Balanced Accuracy": 0.7620253164556963,
+      "False Alarm Rate": 0.189873417721519,
+      "Train Time (s)": 0.02209719999882509,
+      "Inference Latency (ms)": 1.4327208000031533,
+      "Model Size (KB)": 8.361328125,
+      "Best Params": "{\"max_depth\": 8, \"min_samples_leaf\": 4}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Logistic Regression",
+      "CV Macro F1 (Mean)": 0.6657872261144954,
+      "CV Macro F1 (Std)": 0.0610342270782,
+      "Accuracy": 0.8283582089552238,
+      "Precision (Macro)": 0.7961533854183807,
+      "Recall (Macro)": 0.7431530494821634,
+      "Macro F1": 0.7674848413838428,
+      "Weighted F1": 0.824349546780702,
+      "Balanced Accuracy": 0.7431530494821634,
+      "False Alarm Rate": 0.056962025316455694,
+      "Train Time (s)": 0.025996799999120412,
+      "Inference Latency (ms)": 2.3230420000036247,
+      "Model Size (KB)": 2.3525390625,
+      "Best Params": "{\"clf__C\": 0.1}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Threshold Baseline",
+      "CV Macro F1 (Mean)": 0.6364236040973326,
+      "CV Macro F1 (Std)": 0.037702985674596956,
+      "Accuracy": 0.7723880597014925,
+      "Precision (Macro)": 0.7648598446470787,
+      "Recall (Macro)": 0.6158803222094361,
+      "Macro F1": 0.6340129177628842,
+      "Weighted F1": 0.7377117532954359,
+      "Balanced Accuracy": 0.6158803222094361,
+      "False Alarm Rate": 0.056962025316455694,
+      "Train Time (s)": 0.013173800000004121,
+      "Inference Latency (ms)": 1.814161599999352,
+      "Model Size (KB)": 0.5771484375,
+      "Best Params": "bimodal lower/upper + drop calibrated"
+    }
+  ],
+  "ablation_comparison": [
+    {
+      "Feature Set": "4 Raw Features",
+      "Model": "SVM (RBF/Linear)",
+      "CV Macro F1 (Mean)": 0.7955052409681433,
+      "CV Macro F1 (Std)": 0.061169711196836084,
+      "Accuracy": 0.8992537313432836,
+      "Precision (Macro)": 0.8965277178064902,
+      "Recall (Macro)": 0.82777138473341,
+      "Macro F1": 0.8550032607277945,
+      "Weighted F1": 0.8958133471808818,
+      "Balanced Accuracy": 0.82777138473341,
+      "False Alarm Rate": 0.012658227848101266,
+      "Train Time (s)": 0.1164716999992379,
+      "Inference Latency (ms)": 2.113439200002176,
+      "Model Size (KB)": 26.52734375,
+      "Best Params": "{\"clf__C\": 0.5, \"clf__gamma\": \"scale\", \"clf__kernel\": \"rbf\"}"
+    },
+    {
+      "Feature Set": "4 Raw Features",
+      "Model": "Random Forest",
+      "CV Macro F1 (Mean)": 0.7853582503661115,
+      "CV Macro F1 (Std)": 0.054975052364439905,
+      "Accuracy": 0.8992537313432836,
+      "Precision (Macro)": 0.8865712682379348,
+      "Recall (Macro)": 0.8547756041426927,
+      "Macro F1": 0.8648106372718845,
+      "Weighted F1": 0.8981721052144774,
+      "Balanced Accuracy": 0.8547756041426927,
+      "False Alarm Rate": 0.04430379746835443,
+      "Train Time (s)": 0.7086629999994329,
+      "Inference Latency (ms)": 39.16758319999644,
+      "Model Size (KB)": 1740.06640625,
+      "Best Params": "{\"max_depth\": 8, \"min_samples_leaf\": 2, \"n_estimators\": 200}"
+    },
+    {
+      "Feature Set": "4 Raw Features",
+      "Model": "XGBoost",
+      "CV Macro F1 (Mean)": 0.7592062845199732,
+      "CV Macro F1 (Std)": 0.059551150116239494,
+      "Accuracy": 0.8171641791044776,
+      "Precision (Macro)": 0.7705151528575083,
+      "Recall (Macro)": 0.8011891062523974,
+      "Macro F1": 0.777387622227217,
+      "Weighted F1": 0.8161956979259763,
+      "Balanced Accuracy": 0.8011891062523974,
+      "False Alarm Rate": 0.14556962025316456,
+      "Train Time (s)": 0.794948700000532,
+      "Inference Latency (ms)": 9.034136400005082,
+      "Model Size (KB)": 479.9111328125,
+      "Best Params": "{\"learning_rate\": 0.1, \"max_depth\": 3, \"n_estimators\": 100}"
+    },
+    {
+      "Feature Set": "4 Raw Features",
+      "Model": "Decision Tree",
+      "CV Macro F1 (Mean)": 0.7245540140658076,
+      "CV Macro F1 (Std)": 0.07260021889736658,
+      "Accuracy": 0.832089552238806,
+      "Precision (Macro)": 0.7627937939665962,
+      "Recall (Macro)": 0.8350210970464135,
+      "Macro F1": 0.789084588296869,
+      "Weighted F1": 0.8357485455166515,
+      "Balanced Accuracy": 0.8350210970464135,
+      "False Alarm Rate": 0.15822784810126583,
+      "Train Time (s)": 0.004817700000785408,
+      "Inference Latency (ms)": 1.5299827999988338,
+      "Model Size (KB)": 3.3583984375,
+      "Best Params": "{\"max_depth\": 4, \"min_samples_leaf\": 4}"
+    },
+    {
+      "Feature Set": "4 Raw Features",
+      "Model": "Threshold Baseline",
+      "CV Macro F1 (Mean)": 0.6121776257863286,
+      "CV Macro F1 (Std)": 0.03704827815785557,
+      "Accuracy": 0.7798507462686567,
+      "Precision (Macro)": 0.7626373626373627,
+      "Recall (Macro)": 0.6040276179516686,
+      "Macro F1": 0.615994678162593,
+      "Weighted F1": 0.7307158319345118,
+      "Balanced Accuracy": 0.6040276179516686,
+      "False Alarm Rate": 0.02531645569620253,
+      "Train Time (s)": 0.007673199999771896,
+      "Inference Latency (ms)": 0.9143623999989359,
+      "Model Size (KB)": 0.5322265625,
+      "Best Params": "bimodal lower/upper + drop calibrated"
+    },
+    {
+      "Feature Set": "4 Raw Features",
+      "Model": "Logistic Regression",
+      "CV Macro F1 (Mean)": 0.5970490783885505,
+      "CV Macro F1 (Std)": 0.011917430804800944,
+      "Accuracy": 0.6156716417910447,
+      "Precision (Macro)": 0.6356334670620385,
+      "Recall (Macro)": 0.688415803605677,
+      "Macro F1": 0.6382188353722613,
+      "Weighted F1": 0.6491366711155485,
+      "Balanced Accuracy": 0.688415803605677,
+      "False Alarm Rate": 0.43670886075949367,
+      "Train Time (s)": 0.012245899999470566,
+      "Inference Latency (ms)": 2.491450800000166,
+      "Model Size (KB)": 1.4716796875,
+      "Best Params": "{\"clf__C\": 0.1}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "SVM (RBF/Linear)",
+      "CV Macro F1 (Mean)": 0.8234880227461387,
+      "CV Macro F1 (Std)": 0.06550538490545715,
+      "Accuracy": 0.914179104477612,
+      "Precision (Macro)": 0.9181286549707602,
+      "Recall (Macro)": 0.8393939393939395,
+      "Macro F1": 0.874923435556544,
+      "Weighted F1": 0.911671773093905,
+      "Balanced Accuracy": 0.8393939393939395,
+      "False Alarm Rate": 0.0,
+      "Train Time (s)": 0.17315770000095654,
+      "Inference Latency (ms)": 2.481302799998957,
+      "Model Size (KB)": 61.8232421875,
+      "Best Params": "{\"clf__C\": 1.0, \"clf__gamma\": \"scale\", \"clf__kernel\": \"rbf\"}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Random Forest",
+      "CV Macro F1 (Mean)": 0.8168446969636232,
+      "CV Macro F1 (Std)": 0.05592022912388181,
+      "Accuracy": 0.9216417910447762,
+      "Precision (Macro)": 0.9378126551342267,
+      "Recall (Macro)": 0.8593402378212506,
+      "Macro F1": 0.8944775165475422,
+      "Weighted F1": 0.9193866642918044,
+      "Balanced Accuracy": 0.8593402378212506,
+      "False Alarm Rate": 0.006329113924050633,
+      "Train Time (s)": 1.0659774000014295,
+      "Inference Latency (ms)": 39.01023800000257,
+      "Model Size (KB)": 2164.37890625,
+      "Best Params": "{\"max_depth\": null, \"min_samples_leaf\": 1, \"n_estimators\": 200}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "XGBoost",
+      "CV Macro F1 (Mean)": 0.7839071573779673,
+      "CV Macro F1 (Std)": 0.0537826561639872,
+      "Accuracy": 0.8917910447761194,
+      "Precision (Macro)": 0.8738301583895604,
+      "Recall (Macro)": 0.8522439585730724,
+      "Macro F1": 0.8608787408243931,
+      "Weighted F1": 0.8904524833132474,
+      "Balanced Accuracy": 0.8522439585730724,
+      "False Alarm Rate": 0.056962025316455694,
+      "Train Time (s)": 2.493128299998716,
+      "Inference Latency (ms)": 7.90407960000448,
+      "Model Size (KB)": 864.3388671875,
+      "Best Params": "{\"learning_rate\": 0.05, \"max_depth\": 5, \"n_estimators\": 150}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Decision Tree",
+      "CV Macro F1 (Mean)": 0.7201326676425408,
+      "CV Macro F1 (Std)": 0.08062469921068363,
+      "Accuracy": 0.7798507462686567,
+      "Precision (Macro)": 0.7090876224669328,
+      "Recall (Macro)": 0.7620253164556963,
+      "Macro F1": 0.7296943823055593,
+      "Weighted F1": 0.7844884772401451,
+      "Balanced Accuracy": 0.7620253164556963,
+      "False Alarm Rate": 0.189873417721519,
+      "Train Time (s)": 0.02209719999882509,
+      "Inference Latency (ms)": 1.4327208000031533,
+      "Model Size (KB)": 8.361328125,
+      "Best Params": "{\"max_depth\": 8, \"min_samples_leaf\": 4}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Logistic Regression",
+      "CV Macro F1 (Mean)": 0.6657872261144954,
+      "CV Macro F1 (Std)": 0.0610342270782,
+      "Accuracy": 0.8283582089552238,
+      "Precision (Macro)": 0.7961533854183807,
+      "Recall (Macro)": 0.7431530494821634,
+      "Macro F1": 0.7674848413838428,
+      "Weighted F1": 0.824349546780702,
+      "Balanced Accuracy": 0.7431530494821634,
+      "False Alarm Rate": 0.056962025316455694,
+      "Train Time (s)": 0.025996799999120412,
+      "Inference Latency (ms)": 2.3230420000036247,
+      "Model Size (KB)": 2.3525390625,
+      "Best Params": "{\"clf__C\": 0.1}"
+    },
+    {
+      "Feature Set": "16 Temporal Features",
+      "Model": "Threshold Baseline",
+      "CV Macro F1 (Mean)": 0.6364236040973326,
+      "CV Macro F1 (Std)": 0.037702985674596956,
+      "Accuracy": 0.7723880597014925,
+      "Precision (Macro)": 0.7648598446470787,
+      "Recall (Macro)": 0.6158803222094361,
+      "Macro F1": 0.6340129177628842,
+      "Weighted F1": 0.7377117532954359,
+      "Balanced Accuracy": 0.6158803222094361,
+      "False Alarm Rate": 0.056962025316455694,
+      "Train Time (s)": 0.013173800000004121,
+      "Inference Latency (ms)": 1.814161599999352,
+      "Model Size (KB)": 0.5771484375,
+      "Best Params": "bimodal lower/upper + drop calibrated"
+    }
+  ],
+  "early_prediction_validated": false,
+  "early_prediction_results": [
+    {
+      "Horizon (s)": 15,
+      "Model": "Not Evaluable (0 Pre-Fault Positives)",
+      "Train Pre-Fault Pos": 0,
+      "Test Pre-Fault Pos": 0,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.0,
+      "Recall (Pos)": 0.0,
+      "Macro F1": 1.0,
+      "False Alarm Rate": 0.0,
+      "Mean Lead Time (s)": NaN,
+      "Note": "Sampling interval immediately before onset exceeds 15s (min time_to_onset=15.33s)."
+    },
+    {
+      "Horizon (s)": 30,
+      "Model": "Majority Baseline (Always 0)",
+      "Train Pre-Fault Pos": 18,
+      "Test Pre-Fault Pos": 10,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.0,
+      "Recall (Pos)": 0.0,
+      "Macro F1": 0.48366013071895425,
+      "False Alarm Rate": 0.0,
+      "Mean Lead Time (s)": NaN,
+      "Note": "Trivial baseline"
+    },
+    {
+      "Horizon (s)": 30,
+      "Model": "Random Forest (Temporal)",
+      "Train Pre-Fault Pos": 18,
+      "Test Pre-Fault Pos": 10,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.0,
+      "Recall (Pos)": 0.0,
+      "Macro F1": 0.48366013071895425,
+      "False Alarm Rate": 0.0,
+      "Mean Lead Time (s)": NaN,
+      "Note": "Pre-fault evaluation only"
+    },
+    {
+      "Horizon (s)": 30,
+      "Model": "Logistic Regression (Temporal)",
+      "Train Pre-Fault Pos": 18,
+      "Test Pre-Fault Pos": 10,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.05714285714285714,
+      "Recall (Pos)": 0.4,
+      "Macro F1": 0.3974576271186441,
+      "False Alarm Rate": 0.44594594594594594,
+      "Mean Lead Time (s)": 16.403672,
+      "Note": "Pre-fault evaluation only"
+    },
+    {
+      "Horizon (s)": 60,
+      "Model": "Majority Baseline (Always 0)",
+      "Train Pre-Fault Pos": 54,
+      "Test Pre-Fault Pos": 30,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.0,
+      "Recall (Pos)": 0.0,
+      "Macro F1": 0.44755244755244755,
+      "False Alarm Rate": 0.0,
+      "Mean Lead Time (s)": NaN,
+      "Note": "Trivial baseline"
+    },
+    {
+      "Horizon (s)": 60,
+      "Model": "Random Forest (Temporal)",
+      "Train Pre-Fault Pos": 54,
+      "Test Pre-Fault Pos": 30,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.5,
+      "Recall (Pos)": 0.06666666666666667,
+      "Macro F1": 0.5056320400500626,
+      "False Alarm Rate": 0.015625,
+      "Mean Lead Time (s)": 31.514703500000003,
+      "Note": "Pre-fault evaluation only"
+    },
+    {
+      "Horizon (s)": 60,
+      "Model": "Logistic Regression (Temporal)",
+      "Train Pre-Fault Pos": 54,
+      "Test Pre-Fault Pos": 30,
+      "Test Pre-Fault Total": 158,
+      "Precision (Pos)": 0.22549019607843138,
+      "Recall (Pos)": 0.7666666666666667,
+      "Macro F1": 0.4405467720685112,
+      "False Alarm Rate": 0.6171875,
+      "Mean Lead Time (s)": 29.79929086956522,
+      "Note": "Pre-fault evaluation only"
+    }
+  ],
+  "early_prediction_note": "Abrupt scheduled fault injection exhibits no pre-fault metric precursors in baseline observations; early warning disabled until gradual fault-ramp experiments are collected.",
+  "shap_global_importance": [
+    {
+      "Feature": "cpu",
+      "Mean_Abs_SHAP": 0.0313575069768736,
+      "Group": "Original (4)"
+    },
+    {
+      "Feature": "tx",
+      "Mean_Abs_SHAP": 0.02950775796466168,
+      "Group": "Original (4)"
+    },
+    {
+      "Feature": "memory_mean",
+      "Mean_Abs_SHAP": 0.029442714820909877,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "memory",
+      "Mean_Abs_SHAP": 0.028838812481001185,
+      "Group": "Original (4)"
+    },
+    {
+      "Feature": "rx",
+      "Mean_Abs_SHAP": 0.026830584039781964,
+      "Group": "Original (4)"
+    },
+    {
+      "Feature": "cpu_mean",
+      "Mean_Abs_SHAP": 0.018904646527336953,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "cpu_std",
+      "Mean_Abs_SHAP": 0.01747111091818882,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "rx_mean",
+      "Mean_Abs_SHAP": 0.016676509616256975,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "rx_std",
+      "Mean_Abs_SHAP": 0.014747747244026655,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "tx_mean",
+      "Mean_Abs_SHAP": 0.013750961057116432,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "memory_std",
+      "Mean_Abs_SHAP": 0.01286063947392608,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "tx_std",
+      "Mean_Abs_SHAP": 0.009721934695633958,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "rx_diff",
+      "Mean_Abs_SHAP": 0.004324908059022627,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "tx_diff",
+      "Mean_Abs_SHAP": 0.0037905684558957693,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "cpu_diff",
+      "Mean_Abs_SHAP": 0.003060378100478313,
+      "Group": "Temporal (12)"
+    },
+    {
+      "Feature": "memory_diff",
+      "Mean_Abs_SHAP": 0.0021079360214581264,
+      "Group": "Temporal (12)"
+    }
+  ],
+  "shap_original_vs_temporal_share": [
+    {
+      "Class": "Normal",
+      "Original (4) %": 43.50322278285558,
+      "Temporal (12) %": 56.49677721691656
+    },
+    {
+      "Class": "CPU",
+      "Original (4) %": 43.15080390155059,
+      "Temporal (12) %": 56.849196097965596
+    },
+    {
+      "Class": "Memory",
+      "Original (4) %": 36.72582041127506,
+      "Temporal (12) %": 63.274179588186016
+    },
+    {
+      "Class": "RX",
+      "Original (4) %": 43.9698864578859,
+      "Temporal (12) %": 56.03011354172687
+    },
+    {
+      "Class": "TX",
+      "Original (4) %": 53.10017867174813,
+      "Temporal (12) %": 46.899821327812575
+    }
+  ],
+  "shap_background_scaled": null
+}

@@ -5,5 +5,10 @@ scikit-learn
 joblib
 requests
 fastapi
+uvicorn
 matplotlib
+seaborn
+scipy
+xgboost
+shap
 

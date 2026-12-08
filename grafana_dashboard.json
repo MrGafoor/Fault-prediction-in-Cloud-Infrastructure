@@ -1,0 +1,137 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "options": { "0": { "color": "green", "text": "NORMAL" }, "1": { "color": "red", "text": "FAULT" } }, "type": "value" }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "id": 1,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_fault_detected", "refId": "A" }],
+      "title": "Fault Detection Status",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": { "color": "green", "text": "Normal" },
+                "1": { "color": "orange", "text": "CPU" },
+                "2": { "color": "purple", "text": "Memory" },
+                "3": { "color": "blue", "text": "RX" },
+                "4": { "color": "yellow", "text": "TX" }
+              },
+              "type": "value"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "id": 2,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_fault_class_id", "refId": "A" }],
+      "title": "Detected Fault Class (Random Forest)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": {
+        "defaults": { "unit": "percentunit", "min": 0, "max": 1 },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "id": 3,
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_fault_confidence", "refId": "A" }],
+      "title": "Model Confidence",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": {
+        "defaults": { "unit": "ms" },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "id": 4,
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_inference_latency_ms", "legendFormat": "RF Inference (ms)", "refId": "A" }],
+      "title": "Inference Latency (ms)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "id": 5,
+      "targets": [{ "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "sum(rate(container_cpu_usage_seconds_total[1m]))", "legendFormat": "CPU (cores)", "refId": "A" }],
+      "title": "CPU Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "id": 6,
+      "targets": [{ "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "sum(container_memory_usage_bytes)", "legendFormat": "Memory Usage (bytes)", "refId": "A" }],
+      "title": "Memory Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": { "defaults": { "unit": "Bps" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "id": 7,
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "sum(rate(node_network_receive_bytes_total[1m]))", "legendFormat": "Network RX (bytes/s)", "refId": "A" },
+        { "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "sum(rate(node_network_transmit_bytes_total[1m0s]))", "legendFormat": "Network TX (bytes/s)", "refId": "B" }
+      ],
+      "title": "Network RX and TX",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" },
+      "fieldConfig": { "defaults": { "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "id": 8,
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_inference_latency_ms", "legendFormat": "RF Inference (ms)", "refId": "A" },
+        { "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_prometheus_query_latency_ms", "legendFormat": "Prometheus Query (ms)", "refId": "B" },
+        { "datasource": { "type": "prometheus", "uid": "bfac5yqh0xiioc" }, "expr": "k8s_end_to_end_latency_ms", "legendFormat": "End-to-End (ms)", "refId": "C" }
+      ],
+      "title": "Inference & API Latency Breakdown",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "tags": ["kubernetes", "fault-detection", "random-forest"],
+  "time": { "from": "now-30m", "to": "now" },
+  "title": "Kubernetes Fault Detection & ML Telemetry",
+  "uid": "k8s-fault-ml"
+}

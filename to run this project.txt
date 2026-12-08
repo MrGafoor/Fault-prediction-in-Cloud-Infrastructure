@@ -17,4 +17,14 @@ net start Grafana
 5: in project ide run :
 
 	python -m streamlit run streamlit_app.py
+
+
+
+
+docker info
+minikube status || minikube start
+net start Grafana
+kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 9091:9090
+python -m uvicorn live_prediction:app --host 0.0.0.0 --port 8000
+python -m streamlit run streamlit_app.py --server.port 8501 --server.headless true
  
